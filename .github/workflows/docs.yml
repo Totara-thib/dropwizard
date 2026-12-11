@@ -5,7 +5,7 @@ name: Pull Request Docs Check
 on:
   push:
     branches:
-      - tmp-ci-run
+      - tmp-ci-run-lock
       - master
       - release/*
   pull_request:

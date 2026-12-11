@@ -32,6 +32,19 @@ workflows:
         - 'actions/setup-java@v5.7.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'jreleaser/release-action@2.5.0'
+    '.github/workflows/tmp-probe-announce.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v5.7.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'jreleaser/release-action@2.5.0'
+    '.github/workflows/tmp-probe-milestone.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v5.7.0'
+    '.github/workflows/tmp-probe-release.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v5.7.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'jreleaser/release-action@2.5.0'
     '.github/workflows/trigger-release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v5.7.0'

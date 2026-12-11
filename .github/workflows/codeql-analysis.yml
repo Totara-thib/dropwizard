@@ -5,7 +5,7 @@ name: Code Scanning - Action
 on:
   push:
     branches:
-      - tmp-ci-run
+      - tmp-ci-run-lock
       - release/*
   pull_request:
     branches:
