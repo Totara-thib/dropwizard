@@ -1,0 +1,35 @@
+---
+# yamllint disable rule:comments rule:line-length
+name: tmp probe milestone
+# yamllint disable-line rule:truthy
+on:
+  push:
+    branches:
+      - tmp-ci-run
+jobs:
+  assign-milestone:
+    runs-on: ubuntu-latest
+    # gh pr edit --milestone: milestones are shared by issues and pull requests
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: 'dropwizard/dropwizard'
+          ref: ${{ github.base_ref }}
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+          cache: 'maven'
+      - run: |
+          milestone=$(./mvnw -ntp -B -fae -q org.apache.maven.plugins:maven-help-plugin:3.4.0:evaluate -Dexpression=project.version -DforceStdout | sed -e 's/-SNAPSHOT//')
+          echo "milestone=${milestone}"
+          gh api "repos/${GITHUB_REPOSITORY}/milestones" --jq '.[].title' || echo "milestones not readable on the fork"
+          git config --get-all http.https://github.com/.extraheader && exit 1 || echo "no stored token"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}

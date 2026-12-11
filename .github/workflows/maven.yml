@@ -5,6 +5,7 @@ name: Java CI
 on:
   push:
     branches:
+      - tmp-ci-run
       - master
       - release/*
   pull_request:
